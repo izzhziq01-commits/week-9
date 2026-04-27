@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+*{margin:0; padding:0; box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif; background:#F5F5F5; overflow-x:hidden;}
+
+/* NAV */
+.nav{position:fixed; top:0; left:0; width:100%; height:52px; background:#2E465F; z-index:1000;}
+.nav-box{width:100%; height:52px; padding:0 160px; display:flex; justify-content:space-between; align-items:center;}
+.nav-logo{font-size:21px; font-weight:700; color:white; text-decoration:none;}
+.nav-links{list-style:none; display:flex; gap:32px;}
+.nav-links a{font-size:12px; font-weight:800; color:#F5F5F5; text-decoration:none;}
+.nav-links a:hover{opacity:0.8;}
+
+/* PAGE 1 - HERO */
+.hero{position:relative; height:100vh; padding-top:52px; overflow:hidden; background:#F0F0F0;}
+.hero-text{position:absolute; top:50%; left:160px; transform:translateY(-50%); z-index:10;}
+.hero-text h1{font-size:180px; font-weight:800; color:#001220; letter-spacing:-0.04em; line-height:0.85; margin-bottom:10px;}
+.hero-text h2{font-size:50px; font-weight:400; color:#2E465F; line-height:1.1; margin-bottom:180px;}
+.hero-text p{font-size:18px; font-weight:800; color:#7A7A7A; max-width:500px; line-height:1.5;}
+.hero-img{position:absolute; right:0; top:52px; bottom:0; width:65%; z-index:5;}
+.hero-img img{position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:60% center;}
+
+/* PAGE 2 - OVERVIEW */
+#overview{position:relative; height:100vh; background:#F5F5F5; overflow:hidden; scroll-margin-top:52px;}
+.ov-text{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; z-index:10; width:100%;}
+.ov-text p.line1{font-size:40px; font-weight:400; color:#2E465F; margin-bottom:4px;}
+.ov-text p.line2{font-size:60px; font-weight:700; color:#001220; margin-bottom:4px;}
+.ov-text p.line3{font-size:110px; font-weight:900; color:#001220; letter-spacing:-0.05em; line-height:1; margin-bottom:48px;}
+.ov-text p.desc{font-size:18px; color:#7A7A7A; line-height:1.6; max-width:600px; margin:0 auto;}
+.boot-kiri{position:absolute; bottom:0; left:-8%; width:48%; z-index:1;}
+.boot-kanan{position:absolute; bottom:0; right:-8%; width:48%; z-index:1;}
+
+/* PAGE 3 - TECHNOLOGY */
+#technology{position:relative; height:100vh; background:#F5F5F5; overflow:hidden; scroll-margin-top:52px;}
+.tech-img{position:absolute; top:50%; left:160px; transform:translateY(-50%); width:50%; z-index:5;}
+.tech-img img{width:100%; height:auto;}
+.tech-text{position:absolute; top:50%; right:160px; transform:translateY(-50%); z-index:10;}
+.tech-text p.label{font-size:18px; font-weight:700; color:#7A7A7A; letter-spacing:0.1em; margin-bottom:8px;}
+.tech-text p.line1{font-size:60px; font-weight:500; color:#2E465F; line-height:1;}
+.tech-text p.line2{font-size:130px; font-weight:900; color:#001220; line-height:0.9; letter-spacing:-0.03em;}
+.tech-bottom{position:absolute; bottom:10%; left:0; width:100%; text-align:center; z-index:10;}
+.tech-bottom p.main{font-size:24px; font-weight:400; color:#2E465F; margin-bottom:8px;}
+.tech-bottom p.sub{font-size:12px; font-weight:700; color:#7A7A7A; letter-spacing:0.05em;}
+
+/* PAGE 4 - TECHNOLOGY DETAIL */
+#technology-detail{position:relative; height:100vh; background:#F5F5F5; overflow:hidden; scroll-margin-top:52px;}
+.td-header{position:absolute; top:48px; right:160px; font-size:18px; font-weight:700; color:#7A7A7A; letter-spacing:0.15em;}
+.td-img{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); height:80vh; z-index:1;}
+.callout{position:absolute; z-index:10;}
+.callout h3{font-size:24px; font-weight:700; color:#2E465F; margin-bottom:4px;}
+.callout p{font-size:14px; color:#7A7A7A; max-width:220px;}
+.c-line{position:absolute; height:1px; background:#2E465F;}
+.c1{top:18%; left:8%;}
+.c1 .c-line{width:200px; top:14px; right:-210px;}
+.c2{bottom:22%; left:5%;}
+.c2 .c-line{width:200px; top:14px; right:-210px;}
+.c3{top:42%; right:6%;}
+.c3 .c-line{width:200px; top:14px; left:-210px;}
+
+/* PAGE 5 - PERFORMANCE */
+#performance{background:#F5F5F5; padding:80px 0 100px 0; scroll-margin-top:52px;}
+.perf-title{font-size:64px; font-weight:800; color:#001220; text-align:center; letter-spacing:-0.02em; margin-bottom:80px;}
+.row{display:flex; align-items:center; width:100%;}
+.row-flip{display:flex; flex-direction:row-reverse; align-items:center; width:100%; margin-top:100px;}
+.row-img{width:50vw; height:420px; overflow:hidden; flex-shrink:0;}
+.row-img img{width:100%; height:100%; object-fit:cover; display:block;}
+.row-text{flex:1; padding:0 160px;}
+.row-text h3{font-size:48px; font-weight:700; color:#2E465F; margin-bottom:12px;}
+.row-text p{font-size:18px; color:#7A7A7A; line-height:1.6;}
+
+/* PAGE 6 - CONCLUSION */
+#conclusion{position:relative; height:100vh; background:#F5F5F5; overflow:hidden; scroll-margin-top:52px;}
+.con-img{position:absolute; top:0; left:0; width:50%; height:100%; z-index:5;}
+.con-img img{width:100%; height:100%; object-fit:cover; display:block;}
+.con-text{position:absolute; top:50%; right:160px; transform:translateY(-50%); z-index:10;}
+.con-text h1{font-size:160px; font-weight:800; color:#001220; line-height:0.9; letter-spacing:-0.04em; margin-bottom:24px;}
+.con-text p{font-size:42px; font-weight:500; color:#2E465F; line-height:1.2;}
+.con-footer{position:absolute; bottom:80px; right:160px; font-size:24px; font-weight:400; color:#7A7A7A; z-index:10;}
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-box">
+            <a href="#" class="nav-logo">Voltax</a>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#performance">Performance</a></li>
+                <li><a href="#conclusion">Conclusion</a></li>
+                <li><a href="#conclusion">Get Voltax</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- PAGE 1: HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>VOLTAX</h1>
+            <h2>Assist the Climb.<br>Control the Descent.</h2>
+            <p>A new hiking system designed to support uphill movement and stabilize downhill control.</p>
+        </div>
+        <div class="hero-img">
+            <img src="voltax-boot.png" alt="Voltax boot">
+        </div>
+    </section>
+
+    <!-- PAGE 2: OVERVIEW -->
+    <section id="overview">
+        <img class="boot-kiri" src="boots-kiri.png" alt="Boot Kiri">
+        <img class="boot-kanan" src="boots-kanan.png" alt="Boot Kanan">
+        <div class="ov-text">
+            <p class="line1">YOU DON'T LOSE CONTROL GOING UP.</p>
+            <p class="line2">YOU LOSE IT WHEN</p>
+            <p class="line3">COMING DOWN.</p>
+            <p class="desc">Hiking uphill drains your energy.<br>However descending shifts pressure to your ankle and knee, making every step unstable and unpredictable.</p>
+        </div>
+    </section>
+
+    <!-- PAGE 3: TECHNOLOGY -->
+    <section id="technology">
+        <div class="tech-img">
+            <img src="duo kasut.png" alt="Duo Kasut">
+        </div>
+        <div class="tech-text">
+            <p class="label">VOLTAX</p>
+            <p class="line1">Take Back</p>
+            <p class="line2">CONTROL</p>
+        </div>
+        <div class="tech-bottom">
+            <p class="main">Built to stabilize every step, especially when the terrain works against you.</p>
+            <p class="sub">Engineered for stability when it matters most.</p>
+        </div>
+    </section>
+
+    <!-- PAGE 4: TECHNOLOGY DETAIL -->
+    <section id="technology-detail">
+        <p class="td-header">TECHNOLOGY</p>
+        <img class="td-img" src="kaki.png" alt="Kaki Voltax">
+
+        <div class="callout c1">
+            <div style="position:relative;">
+                <h3>Knee Link Support</h3>
+                <p>Stabilizes the lower leg during descent.</p>
+                <div class="c-line"></div>
+            </div>
+        </div>
+
+        <div class="callout c2">
+            <div style="position:relative;">
+                <h3>Energy Core + Grip</h3>
+                <p>Absorbs impact and controls traction on uneven terrain.</p>
+                <div class="c-line"></div>
+            </div>
+        </div>
+
+        <div class="callout c3">
+            <div style="position:relative;">
+                <h3>Exoskeleton Frame</h3>
+                <p>Guides movement and supports ankle stability.</p>
+                <div class="c-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 5: PERFORMANCE -->
+    <section id="performance">
+        <h2 class="perf-title">BUILT FOR EVERY STEP</h2>
+
+        <div class="row">
+            <div class="row-img"><img src="up.jpeg" alt="Uphill"></div>
+            <div class="row-text">
+                <h3>Uphill Assist</h3>
+                <p>Reduces effort by guiding forward motion.</p>
+            </div>
+        </div>
+
+        <div class="row-flip">
+            <div class="row-img"><img src="down.jpeg" alt="Downhill"></div>
+            <div class="row-text">
+                <h3>Downhill Control</h3>
+                <p>Stabilizes movement and prevents slipping.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 6: CONCLUSION -->
+    <section id="conclusion">
+        <div class="con-img">
+            <img src="run leg.png" alt="Run">
+        </div>
+        <div class="con-text">
+            <h1>VOLTAX</h1>
+            <p>CONTROL EVERY STEP.<br>NO MATTER THE TERRAIN.</p>
+        </div>
+        <p class="con-footer">Assist the climb. Control the descent.</p>
+    </section>
+
+</body>
+</html>
